@@ -1,0 +1,244 @@
+/* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f1f3f5; /* Nền xám nhạt */
+    color: #343a40; /* Màu chữ tối hơn */
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0;
+    /* Dùng border-right thay cho box-shadow để thanh thoát hơn */
+    border-right: 1px solid #dee2e6;
+    overflow-y: auto;
+    background-color: #ffffff;
+}
+
+.sidebar .nav-link {
+    color: #495057;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: 5px 10px;
+    transition: all 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: #e3f2fd; /* Nền xanh nhạt khi hover */
+    color: #0d6efd;
+}
+
+.sidebar .nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+    /* Đổ bóng nhẹ cho trạng thái active */
+    box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+}
+
+.sidebar .nav-link i {
+    margin-right: 8px;
+}
+
+/* Main Content */
+main {
+    padding-top: 20px;
+}
+
+/* Cards */
+.card {
+    border: none;
+    border-radius: 16px; /* Bo tròn hơn */
+    /* Đổ bóng sâu và mềm hơn */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px); /* Hiệu ứng nâng nhẹ */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Calendar Table */
+.calendar-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.calendar-table th, .calendar-table td {
+    padding: 8px 4px;
+    text-align: center;
+    border: 1px solid #e9ecef; /* Đường kẻ lịch nhạt hơn */
+    height: 80px;
+    vertical-align: top;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.calendar-table th {
+    font-weight: 600;
+    background-color: #f8f9fa;
+    color: #495057;
+    height: 40px;
+}
+
+.calendar-table td {
+    position: relative;
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+}
+
+.calendar-table td:hover {
+    background-color: #f8f9fa;
+}
+
+.calendar-table .other-month {
+    color: #adb5bd;
+    background-color: #fafafa;
+    pointer-events: none;
+}
+
+.calendar-table .today {
+    background-color: #fff3cd; /* Nền vàng nhạt */
+    border: 2px solid #ffc107; /* Viền cam */
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.calendar-table .selected {
+    background-color: #0d6efd;
+    color: white;
+    font-weight: bold;
+    border-color: #0d6efd;
+    border-radius: 8px;
+    z-index: 2;
+}
+
+.calendar-table .selected.has-event .event-indicator {
+    background-color: white; /* Chấm trắng trên ngày được chọn */
+}
+
+/* Event Indicator Dot */
+.event-indicator {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background-color: #dc3545; /* Chấm đỏ cho sự kiện */
+    border-radius: 50%;
+}
+
+/* Event List Items & Cards */
+.event-list-item {
+    padding: 10px 0;
+    border-bottom: 1px dashed #e9ecef;
+}
+.event-list-item:last-child {
+    border-bottom: none;
+}
+
+.event-card {
+    border-radius: 12px;
+    border-left: 5px solid;
+    transition: transform 0.1s;
+}
+.event-card:hover {
+    transform: translateX(3px); /* Hiệu ứng trượt nhẹ */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Event Colors (giữ nguyên từ phiên bản trước) */
+.badge-work { background-color: #3b82f6; color: white; }
+.badge-personal { background-color: #10b981; color: white; }
+.badge-meeting { background-color: #f59e0b; color: white; }
+.badge-other { background-color: #8b5cf6; color: white; }
+
+.event-card-work { border-color: #3b82f6; }
+.event-card-personal { border-color: #10b981; }
+.event-card-meeting { border-color: #f59e0b; }
+.event-card-other { border-color: #8b5cf6; }
+
+/* Reports */
+.report-item {
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+}
+
+.report-item h3 {
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 16px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+    border-bottom: 2px solid #f1f3f5;
+}
+
+.modal-footer {
+    border-top: 2px solid #f1f3f5;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    padding: 10px 15px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.content-section {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Charts */
+canvas {
+    max-width: 100% !important;
+    height: auto !important;
+}

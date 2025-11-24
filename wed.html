@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="event-category">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Lịch Sự Kiện</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="wed.css">
+</head>
+
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse" id="sidebarMenu">
+            <div class="position-sticky pt-3">
+                <div class="text-center mb-4">
+                    <i class="bi bi-calendar-event display-4 text-primary"></i>
+                    <h5 class="mt-2">Quản Lý Lịch</h5>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                            <i class="bi bi-speedometer2"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#calendar" data-section="calendar">
+                            <i class="bi bi-calendar-check"></i> Lịch
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events" data-section="events">
+                            <i class="bi bi-list-task"></i> Danh sách sự kiện
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#categories" data-section="categories">
+                            <i class="bi bi-tags"></i> Danh mục
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#reports" data-section="reports">
+                            <i class="bi bi-bar-chart"></i> Báo cáo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#settings" data-section="settings">
+                            <i class="bi bi-gear"></i> Cài đặt
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Dashboard</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <button type="button" class="btn btn-sm btn-primary" onclick="openAddEventModal()">
+                        <i class="bi bi-plus-lg"></i> Thêm Sự kiện mới
+                    </button>
+                </div>
+            </div>
+
+            <section id="dashboard-section" class="content-section">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center text-white bg-primary mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-calendar-event"></i> Tổng sự kiện</h5>
+                                <p class="card-text display-4" id="total-events">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center text-white bg-success mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-sun"></i> Sự kiện hôm nay</h5>
+                                <p class="card-text display-4" id="today-events">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center text-white bg-warning mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title"><i class="bi bi-arrow-up-right"></i> Sắp tới</h5>
+                                <p class="card-text display-4" id="upcoming-events">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Sự kiện sắp tới</h5>
+                            </div>
+                            <div class="card-body" id="upcoming-events-list">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Phân phối theo Danh mục</h5>
+                            </div>
+                            <div class="card-body" id="category-distribution">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4" id="today-events-section">
+                </div>
+            </section>
+
+            <section id="calendar-section" class="content-section d-none">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <button class="btn btn-sm btn-outline-secondary" id="prevMonth"><i class="bi bi-chevron-left"></i></button>
+                                <h4 class="mb-0" id="calendar-month-year"></h4>
+                                <button class="btn btn-sm btn-outline-secondary" id="nextMonth"><i class="bi bi-chevron-right"></i></button>
+                            </div>
+                            <div class="card-body p-0" id="calendar-grid">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 id="selected-date-title">Sự kiện đã chọn</h5>
+                            </div>
+                            <div class="card-body" id="selected-date-events">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="events-section" class="content-section d-none">
+                <h2 class="mb-4">Danh sách Sự kiện</h2>
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row align-items-end">
+                            <div class="col-md-4 mb-3">
+                                <label for="search-input" class="form-label">Tìm kiếm</label>
+                                <input type="text" class="form-control" id="search-input" placeholder="Tìm theo tiêu đề, mô tả...">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="filter-category" class="form-label">Danh mục</label>
+                                <select class="form-select" id="filter-category">
+                                    <option value="all">Tất cả</option>
+                                    <option value="work">Công việc</option>
+                                    <option value="personal">Cá nhân</option>
+                                    <option value="meeting">Họp</option>
+                                    <option value="other">Khác</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="sort-by" class="form-label">Sắp xếp</label>
+                                <select class="form-select" id="sort-by">
+                                    <option value="date">Ngày (sắp tới)</option>
+                                    <option value="title">Tiêu đề</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 mb-3 text-muted">
+                                <p id="events-count" class="mb-0"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="events-list">
+                </div>
+            </section>
+
+            <section id="categories-section" class="content-section d-none">
+                <h2 class="mb-4">Quản lý & Thống kê Danh mục</h2>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Tổng quan Phân phối</h5>
+                            </div>
+                            <div class="card-body" id="category-overview">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Quản lý Danh mục</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">Tính năng quản lý danh mục chi tiết chưa được triển khai.</p>
+                                <p>Các danh mục hiện tại đã được định nghĩa sẵn trong `wed.js`.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" id="category-details">
+                </div>
+            </section>
+
+            <section id="reports-section" class="content-section d-none">
+                <h2 class="mb-4">Báo cáo & Thống kê</h2>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Tóm tắt Chung</h5>
+                    </div>
+                    <div class="card-body" id="reports-summary">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Số lượng sự kiện 6 tháng gần nhất</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="monthly-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5>Phân phối theo Danh mục</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="category-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="settings-section" class="content-section d-none">
+                <h2 class="mb-4">Cài đặt Dữ liệu</h2>
+
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5>Quản lý dữ liệu</h5>
+                    </div>
+                    <div class="card-body">
+                        <p>Số lượng sự kiện đang lưu trữ: <strong id="storage-events-count">0</strong></p>
+                        <p>Dung lượng ước tính: <strong id="storage-size">0 KB</strong></p>
+
+                        <h6 class="mt-4">Xuất dữ liệu</h6>
+                        <button class="btn btn-success mb-3" onclick="exportData()">
+                            <i class="bi bi-download"></i> Xuất (Tải xuống) Dữ liệu
+                        </button>
+                        <p class="text-muted small">Xuất dữ liệu hiện tại thành tệp JSON để sao lưu.</p>
+
+                        <h6 class="mt-4">Nhập dữ liệu</h6>
+                        <input type="file" class="form-control mb-3" id="import-file-input" accept=".json">
+                        <p class="text-muted small">Chọn tệp JSON để khôi phục hoặc thêm sự kiện mới. Thao tác này sẽ GHI ĐÈ dữ liệu hiện tại.</p>
+
+                        <h6 class="mt-4 text-danger">Xóa Dữ liệu</h6>
+                        <button class="btn btn-danger" onclick="clearAllData()">
+                            <i class="bi bi-exclamation-triangle"></i> Xóa TẤT CẢ Sự kiện
+                        </button>
+                        <p class="text-muted small mt-2">Cảnh báo: Hành động này không thể hoàn tác.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<div class="modal fade" id="eventModal" tabindex="-1" aria-labelledby="eventModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventModalLabel">Thêm sự kiện mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="eventForm">
+                    <div class="mb-3">
+                        <label for="event-title" class="form-label">Tiêu đề sự kiện *</label>
+                        <input type="text" class="form-control" id="event-title" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="event-description" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="event-description" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="event-date" class="form-label">Ngày *</label>
+                        <input type="date" class="form-control" id="event-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="event-location" class="form-label">Địa điểm</label>
+                        <input type="text" class="form-control" id="event-location">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="event-start-time" class="form-label">Thời gian bắt đầu *</label>
+                            <input type="time" class="form-control" id="event-start-time" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="event-end-time" class="form-label">Thời gian kết thúc *</label>
+                            <input type="time" class="form-control" id="event-end-time" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="event-category" class="form-label">Danh mục *</label>
+                        <select class="form-select" id="event-category" required>
+                            <option value="work">Công việc</option>
+                            <option value="personal">Cá nhân</option>
+                            <option value="meeting">Họp</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" onclick="saveEvent()">Lưu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="appToast" class="toast hide" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="toast-header">
+            <i class="bi bi-check-circle-fill text-success me-2" id="toast-icon"></i>
+            <strong class="me-auto toast-title">Thông báo</strong>
+            <small class="text-muted">Vừa xong</small>
+            <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body" id="toast-message">
+        </div>
+    </div>
+</div>
+
+<audio id="notificationSound" src="notification.mp3" preload="auto"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+
+<script src="wed.js"></script>
+</body>
+
+</html>
